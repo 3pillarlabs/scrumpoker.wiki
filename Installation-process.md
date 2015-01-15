@@ -1,6 +1,6 @@
 # Installation
 
-After checkout, you need to install all the dependencies from `package.json` by running the following command in the project directory:
+You need to install all the dependencies from `package.json` by running the following command in the project directory:
 
     npm install
 
