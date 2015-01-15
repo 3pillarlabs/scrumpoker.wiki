@@ -8,5 +8,5 @@ Finally, start the app by running:
 
     npm start
 
-In you browser, navigate to http://localhost:3000
+In you browser, navigate to [http://localhost:3000]
     
