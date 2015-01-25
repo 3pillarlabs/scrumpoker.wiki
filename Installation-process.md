@@ -8,7 +8,7 @@ We install `nodemon` with the following command:
 
     npm install nodemon -g
 
-Finally, start the app by running:
+Finally, start the server by running:
 
     npm start
 
