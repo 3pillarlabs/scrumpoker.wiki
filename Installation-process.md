@@ -2,6 +2,12 @@ You need to install all the dependencies from `package.json` by running the foll
 
     npm install
 
+For development we will start out project server using [nodemon](http://nodemon.io/), an utility that will automatically restart the server each time we modify a file from our project.
+
+We install `nodemon` with the following command:
+
+    npm install nodemon -g
+
 Finally, start the app by running:
 
     npm start
