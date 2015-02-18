@@ -20,7 +20,7 @@ Upon create session, the server allocates a room for the session - a room is a s
 
 The server checks if the user sending in the command is authorized to issue it (for now it's authorize everything for everybody), then broadcasts the command to all other clients connected to the same session.
 
-[http://socket.io/get-started/chat/](A brief and simple socketio tutorial) is available on socketio's site, containing both the minimalist server and client part, 
+[A brief and simple socketio tutorial](http://socket.io/get-started/chat/) is available on socketio's site, containing both the minimalist server and client part, 
 
 Server-side implementation would in principle consist of four functions:
 * `io.on(<room name>)`
@@ -44,7 +44,7 @@ Socketio handles all exceptions - you can have an error handler attached to the 
 
 # 2) EventSource-based - IMO more complex and not a good fit conceptually
 
-A [http://www.html5rocks.com/en/tutorials/eventsource/basics/#toc-introduction-differences](tutorial for event source) compares event source with web sockets (the tech socketio uses) states that it is a good fit when data doesn't need to be sent from the client - clearly not our case.
+A [tutorial for event source](http://www.html5rocks.com/en/tutorials/eventsource/basics/#toc-introduction-differences) compares event source with web sockets (the tech socketio uses) states that it is a good fit when data doesn't need to be sent from the client - clearly not our case.
 
 Essentially, the same, but instead of clients sending their messages over the same socket used to receive updates, the mechanism would be different for each. Even the messages being sent would be the same. The difference is in mechanism. With socketio you use one single socket for everything. With EventSource you have more functions.
 
