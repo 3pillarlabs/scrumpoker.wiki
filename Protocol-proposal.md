@@ -12,6 +12,7 @@ Clients send simple commands to the server - the full set is surprisingly small,
   - room will be created if it doesn't exist, so it doesn't make sense to differentiate between them
 * show/reset votes
   - hide votes makes no sense because clients can disregard it
+  - OTOH, the server might need to manipulate the payload for show votes, instead of just sending out the command as it has received it - clients don't have all votes - but this is I think the only exception, for all other commands just broadcasting what the originating client has sent in should be enough
 * set session name
 * set vote
 * set story title
