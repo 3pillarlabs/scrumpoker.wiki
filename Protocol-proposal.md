@@ -50,7 +50,7 @@ All message will have a similar structure
     {
         “type”: “join” || “vote” || “update” || “show” || “reset” || “hide”
         <data specific to each command>
-        }
+    }
 
 # Updates from the server
 
