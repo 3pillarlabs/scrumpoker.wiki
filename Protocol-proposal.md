@@ -56,7 +56,6 @@ All message will have a similar structure
 
     {
         “type”: “update”,
-        “id”: <a number>,
         “room”: <room name>,
         “topic”: <topic>,
         “votes”:
