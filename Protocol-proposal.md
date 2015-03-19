@@ -32,7 +32,7 @@ All in all, things will go like this:
     * updates data structure
     * sends an update message to all clients, or just to the client that sent the message, as needed
         * the only case when only the client that sent the message needs an update is “join”
-        * the only case when a message from a client doesn't require to send out any message is “vote” while votes are hidden
+        * when votes are hidden, updates when voting should still be sent out - votes being null/unset should be sent as null, votes being set should be sent as "hidden", so client knows which vote to render with a checkmark and which one not
     * client, when receiving an update message
         * updates the UI according to the message's content
             * doesn't update UI in advance, when the user performs an action, only when it receives an update from the server
