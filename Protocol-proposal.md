@@ -22,7 +22,7 @@
 * Keep everything asynchronous
     * clients will never do something like UI updates when the user does something
     * instead, clients will only do UI updates upon messages from the server
-    * this ensures that all clients will do the same updates
+        * this ensures that all clients will do the same updates
 
 Potential network errors or the like are disregarded – because the protocol is designed to correct errors on the fly - see below.
 
