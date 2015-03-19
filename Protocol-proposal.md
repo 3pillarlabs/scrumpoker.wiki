@@ -35,7 +35,7 @@ All in all, things will go like this:
         * the only case when a message from a client doesn't require to send out any message is “vote” while votes are hidden
     * client, when receiving an update message
         * updates the UI according to the message's content
-            * doesn't update UI in advance, when the user performs an action, only when server says that the update should happen
+            * doesn't update UI in advance, when the user performs an action, only when it receives an update from the server
 
 # Command messages from clients
 * Join
