@@ -71,11 +71,13 @@ All message will have a similar structure
 
 The “votes” part in an update message can be missing – if the update is sent in response to an update from a client which just updated the room name or the topic.
 
-There is also a situation which the server needs to handle like a message, although it won't be one: when a socket disconnects. When this happens, the server needs to remove the socket from the data structure, and send out an update to all.
+There is also a situation which the server needs to handle like a message, although it won't be one: when a socket disconnects. When this happens, the server needs to remove the socket from the data structure, and send out an update to all remaining sockets.
 
-socket.io guarantees in-order delivery (because it runs on top of TCP), and signals broken connections by disconnects. So we don't need to deal with ordering and failures in the application.
+The only message that's handled completely different is "close". When a "close" is received, all sockets in the room are forcefully disconnected and the room is removed from the map of rooms.
 
-It makes no sense to send out more than 3 update messages for a room per second – 300ms is about the latency of UI updating beneath which the user no longer sees an improvement. Therefore, by sending update messages from the server which contain a lot of info, not just forwarding commands from one client to all others in the room, we achieve two positive effects:
+socket.io guarantees in-order delivery (because it runs on top of TCP), and signals broken connections by disconnects. So we don't need to deal with ordering and network failures in the application.
+
+It makes no sense to send out more than 3 update messages for a room per second – 300ms is about the latency of UI updating beneath which the user no longer notices improvements. Therefore, by sending update messages from the server which contain a lot of info, not just forwarding commands from one client to all others in the room, we achieve two positive effects:
 * We can throttle update messages when many updates are performed in a very short period of time (like 20 people voting at once – we can send out just one update message)
 * We don't have to deal with message ordering
     * For example, if two users send an update to change the session topic message at the same time, it's not defined which one will arrive last, and overwrite the other – but the user whose change gets overwritten quickly notices it, and can take action
