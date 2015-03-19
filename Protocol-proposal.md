@@ -5,37 +5,37 @@
      * name of room
          * topic being voted upon
          * state of votes: hidden or visible
-*** a map of information attached to each socket
-**** key is socket itself
-**** value is a structure as follows:
-***** user name associated with socket
-***** vote value
+         *  map of information attached to each socket
+             * key is socket itself
+             * value is a structure as follows:
+                 * user name associated with socket
+                 * vote value
 
 # Assumed data structure on the client
 * Room name
 * topic name
 * a map of users
-** key is user name
-** value is vote - can be a number, null or "hidden"
+    * key is user name
+    * value is vote - can be a number, null or "hidden"
 
 # Design intentions
 * Keep everything asynchronous
-** clients will never do something like UI updates when the user does something
-** instead, clients will only do UI updates upon messages from the server
-*** this ensures that all clients will do the same updates
+    * clients will never do something like UI updates when the user does something
+    * instead, clients will only do UI updates upon messages from the server
+    * this ensures that all clients will do the same updates
 
 Potential network errors or the like are disregarded – because the protocol is designed to correct errors on the fly - see below.
 
 All in all, things will go like this:
 * a client sends a command-like message to the server
 * server 
-** updates data structure
-** sends an update message to all clients, or just to the client that sent the message, as needed
-*** the only case when only the client that sent the message needs an update is “join”
-*** the only case when a message from a client doesn't require to send out any message is “vote” while votes are hidden
-** client, when receiving an update message
-*** updates the UI according to the message's content
-**** doesn't update UI in advance, when the user performs an action, only when server says that the update should happen
+    * updates data structure
+    * sends an update message to all clients, or just to the client that sent the message, as needed
+        * the only case when only the client that sent the message needs an update is “join”
+        * the only case when a message from a client doesn't require to send out any message is “vote” while votes are hidden
+    * client, when receiving an update message
+        * updates the UI according to the message's content
+            * doesn't update UI in advance, when the user performs an action, only when server says that the update should happen
 
 # Command messages from clients
 * Join
@@ -74,4 +74,4 @@ The “votes” part in an update message can be missing – if the update is se
 It makes no sense to send out more than 3 update messages for a room per second – 300ms is about the latency of UI updating beneath which the user no longer sees an improvement. Therefore, by sending update messages from the server which contain a lot of info, not just forwarding commands from one client to all others in the room, we achieve two positive effects:
 * We can throttle update messages when many updates are performed in a very short period of time (like 20 people voting at once – we can send out just one update message)
 * We don't have to deal with message ordering
-** For example, if two users send an update to change the session topic message at the same time, it's not defined which one will arrive last, and overwrite the other – but the user whose change gets overwritten quickly notices it, and can take action
+    * For example, if two users send an update to change the session topic message at the same time, it's not defined which one will arrive last, and overwrite the other – but the user whose change gets overwritten quickly notices it, and can take action
