@@ -1,10 +1,10 @@
 # Assumed data structure on the server
 * A map of rooms
- * key is room name
- * value is a structure as follows
-  * name of room
-*** topic being voted upon
-*** state of votes: hidden or visible
+  * key is room name
+  * value is a structure as follows
+     * name of room
+         * topic being voted upon
+         * state of votes: hidden or visible
 *** a map of information attached to each socket
 **** key is socket itself
 **** value is a structure as follows:
