@@ -4,3 +4,4 @@
 
 ## Other
 * [Travic-CI](http://code.tutsplus.com/tutorials/travis-ci-what-why-how--net-34771)
+* [Ways to send messages in socket.io](http://stackoverflow.com/questions/10058226/send-response-to-all-clients-except-sender-socket-io)
