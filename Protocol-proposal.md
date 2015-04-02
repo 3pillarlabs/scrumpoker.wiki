@@ -3,13 +3,13 @@
   * key is room name
   * value is a structure as follows
      * name of room
-         * topic being voted upon (we can use this for history, it should be connected to Jira story names later on)
-         * state of votes: hidden or visible
-         *  map of information attached to each socket
-             * key is socket itself
-             * value is a structure as follows:
-                 * user name associated with socket
-                 * vote value
+     * topic being voted upon (we can use this for history, it should be connected to Jira story names later on)
+     * state of votes: hidden or visible
+     *  map of information attached to each socket
+         * key is socket itself
+         * value is a structure as follows:
+             * user name associated with socket
+             * vote value
 
 # Assumed data structure on the client
 * Room name
