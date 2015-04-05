@@ -5,7 +5,7 @@ You need to install all the dependencies from `package.json` by running the foll
 
     npm install
 
-For development we will start out project server using [grunt](http://gruntjs.com/). Grunt will take care to restarting the server when a back-end file changed, live-reload a page when a front-end file changed, minify CSS/JS and many more.
+For development we will start out project server using [Grunt](http://gruntjs.com/). Grunt will take care to restarting the server when a back-end file changed, live-reload a page when a front-end file changed, minify CSS/JS and many more.
 
 We install `grunt-cli` globally with the following command:
 
