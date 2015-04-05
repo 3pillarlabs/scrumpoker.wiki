@@ -1,7 +1,9 @@
 ## Requirements
 * [NodeJS](http://nodejs.org/)
 
-You need to install all the dependencies from `package.json` by running the following command in the project directory:
+First, install all the requirements above.
+
+Then, you'll need to install all the dependencies from `package.json` by running the following command in the project directory:
 
     npm install
 
