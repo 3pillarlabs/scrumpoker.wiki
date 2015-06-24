@@ -1,4 +1,4 @@
 Welcome to the Scrum Poker wiki!
 
-* [[Installation process]]
+* [[Development installation process]]
 * [[Learning resources]]
