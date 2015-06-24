@@ -6,3 +6,4 @@
 * [Travic-CI](http://code.tutsplus.com/tutorials/travis-ci-what-why-how--net-34771)
 * [Ways to send messages in socket.io](http://stackoverflow.com/a/10099325/460750)
 * [Operating Node.js in Production](http://blog.risingstack.com/operating-node-in-production/)
+* [Node.js production practices](https://www.joyent.com/developers/node)
